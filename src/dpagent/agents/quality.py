@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import uuid
-from dpagent.models.pipeline import QualityMetrics, PipelineSchema
+
 from dpagent.core.config import AgentConfig
+from dpagent.models.pipeline import QualityMetrics
 
 
 def assess_quality(
@@ -21,10 +22,14 @@ def assess_quality(
 
     variance = abs(row_count - expected_row_count) / max(expected_row_count, 1)
     if variance > config.row_count_variance:
-        issues.append(f"Row count variance {variance:.1%} exceeds threshold {config.row_count_variance:.1%}")
+        issues.append(
+            f"Row count variance {variance:.1%} exceeds threshold {config.row_count_variance:.1%}"
+        )
         score -= 25
 
-    high_null_cols = {col: rate for col, rate in null_rates.items() if rate > config.null_rate_threshold}
+    high_null_cols = {
+        col: rate for col, rate in null_rates.items() if rate > config.null_rate_threshold
+    }
     if high_null_cols:
         for col, rate in high_null_cols.items():
             issues.append(f"High null rate in {col}: {rate:.1%}")
@@ -51,6 +56,7 @@ def assess_quality(
 def mock_quality(pipeline: str, healthy: bool = True) -> QualityMetrics:
     """Generate mock quality metrics."""
     from dpagent.core.config import AgentConfig
+
     config = AgentConfig()
     if healthy:
         return assess_quality(pipeline, 10000, 10000, {"amount": 0.001, "currency": 0.0}, 0, config)

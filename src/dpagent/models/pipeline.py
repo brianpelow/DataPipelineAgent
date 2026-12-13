@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from pydantic import BaseModel, Field
-from typing import Optional
 
 
 class ColumnSchema(BaseModel):
@@ -70,9 +69,9 @@ class PipelineStatus(BaseModel):
     pipeline: str
     source: str
     status: str = Field("healthy", description="healthy/degraded/failed/healing")
-    last_run: Optional[str] = None
-    schema_drift: Optional[SchemaDrift] = None
-    quality: Optional[QualityMetrics] = None
+    last_run: str | None = None
+    schema_drift: SchemaDrift | None = None
+    quality: QualityMetrics | None = None
     heal_actions: list[HealAction] = Field(default_factory=list)
     notifications_sent: list[str] = Field(default_factory=list)
     compliance_notes: str = ""

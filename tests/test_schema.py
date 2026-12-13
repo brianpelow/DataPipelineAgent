@@ -31,12 +31,12 @@ def test_detects_removed_column() -> None:
 
 
 def test_detects_type_change() -> None:
-    prev = PipelineSchema(pipeline="t", source="db", columns=[
-        ColumnSchema(name="amount", dtype="decimal")
-    ])
-    curr = PipelineSchema(pipeline="t", source="db", columns=[
-        ColumnSchema(name="amount", dtype="float")
-    ])
+    prev = PipelineSchema(
+        pipeline="t", source="db", columns=[ColumnSchema(name="amount", dtype="decimal")]
+    )
+    curr = PipelineSchema(
+        pipeline="t", source="db", columns=[ColumnSchema(name="amount", dtype="float")]
+    )
     drift = detect_schema_drift(curr, prev)
     assert len(drift.type_changes) == 1
     assert "amount" in drift.type_changes[0]

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from dpagent.models.pipeline import PipelineSchema, PipelineStatus
-from dpagent.agents.schema import detect_schema_drift
-from dpagent.agents.quality import assess_quality
+from datetime import UTC
+
 from dpagent.agents.heal import determine_heal_actions
 from dpagent.agents.notify import build_notifications
+from dpagent.agents.quality import assess_quality
+from dpagent.agents.schema import detect_schema_drift
 from dpagent.core.config import AgentConfig
+from dpagent.models.pipeline import PipelineSchema, PipelineStatus
 
 
 def run_pipeline_monitor(
@@ -22,11 +24,12 @@ def run_pipeline_monitor(
     config: AgentConfig,
 ) -> PipelineStatus:
     """Run the full pipeline monitoring and remediation workflow."""
-    from datetime import datetime, timezone
+    from datetime import datetime
+
     status = PipelineStatus(
         pipeline=pipeline,
         source=source,
-        last_run=datetime.now(timezone.utc).isoformat(),
+        last_run=datetime.now(UTC).isoformat(),
     )
 
     drift = None
@@ -65,8 +68,6 @@ def run_pipeline_monitor(
             "Schema changes require change management ticket within 1 hour."
         )
     else:
-        status.compliance_notes = (
-            "Pipeline events logged per ISO 9001 data quality requirements."
-        )
+        status.compliance_notes = "Pipeline events logged per ISO 9001 data quality requirements."
 
     return status
