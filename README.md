@@ -28,7 +28,7 @@ are compliance requirements.
 ## Quick start
 
 ```bash
-pip install DataPipelineAgent
+pip install git+https://github.com/brianpelow/DataPipelineAgent
 export ANTHROPIC_API_KEY=your_key
 dp-agent monitor --pipeline payments-etl --source payments-db
 dp-agent check-schema --pipeline payments-etl
