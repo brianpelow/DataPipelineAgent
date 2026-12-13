@@ -54,12 +54,18 @@ class QualityMetrics(BaseModel):
 
 
 class HealAction(BaseModel):
-    """A remediation action taken by the heal agent."""
+    """A remediation action the heal agent proposes.
+
+    The agent never executes anything. Each action states whether it falls
+    inside the agent's authority (contained and reversible) or needs a named
+    person to approve it before any executor runs it.
+    """
 
     action_type: str
     description: str
     pipeline: str
-    success: bool = False
+    requires_approval: bool = True
+    executed: bool = False  # always False: this repo proposes, it does not act
     details: str = ""
 
 
