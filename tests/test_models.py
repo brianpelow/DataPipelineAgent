@@ -1,6 +1,12 @@
 """Tests for pipeline data models."""
 
-from dpagent.models.pipeline import ColumnSchema, PipelineSchema, SchemaDrift, QualityMetrics, HealAction
+from dpagent.models.pipeline import (
+    ColumnSchema,
+    HealAction,
+    PipelineSchema,
+    QualityMetrics,
+    SchemaDrift,
+)
 
 
 def test_column_schema_defaults() -> None:
@@ -10,10 +16,14 @@ def test_column_schema_defaults() -> None:
 
 
 def test_pipeline_schema_column_names() -> None:
-    schema = PipelineSchema(pipeline="test", source="db", columns=[
-        ColumnSchema(name="id", dtype="bigint"),
-        ColumnSchema(name="amount", dtype="decimal"),
-    ])
+    schema = PipelineSchema(
+        pipeline="test",
+        source="db",
+        columns=[
+            ColumnSchema(name="id", dtype="bigint"),
+            ColumnSchema(name="amount", dtype="decimal"),
+        ],
+    )
     assert schema.column_names == {"id", "amount"}
 
 

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from dpagent.models.pipeline import PipelineSchema, SchemaDrift, ColumnSchema
+from datetime import UTC
+
+from dpagent.models.pipeline import ColumnSchema, PipelineSchema, SchemaDrift
 
 
 def detect_schema_drift(current: PipelineSchema, previous: PipelineSchema) -> SchemaDrift:
@@ -62,11 +64,12 @@ def mock_schema(pipeline: str, source: str, version: int = 1) -> PipelineSchema:
         base_columns = [c for c in base_columns if c.name != "status"]
         base_columns.append(ColumnSchema(name="state", dtype="varchar(20)", nullable=False))
 
-    from datetime import datetime, timezone
+    from datetime import datetime
+
     return PipelineSchema(
         pipeline=pipeline,
         source=source,
         columns=base_columns,
         version=version,
-        captured_at=datetime.now(timezone.utc).isoformat(),
+        captured_at=datetime.now(UTC).isoformat(),
     )

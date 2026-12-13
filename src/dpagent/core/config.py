@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+
 from pydantic import BaseModel, Field
 
 
@@ -17,7 +18,7 @@ class AgentConfig(BaseModel):
     schema_strict: bool = Field(True, description="Fail on any schema change")
 
     @classmethod
-    def from_env(cls) -> "AgentConfig":
+    def from_env(cls) -> AgentConfig:
         return cls(
             openrouter_api_key=os.environ.get("OPENROUTER_API_KEY", ""),
             industry=os.environ.get("DP_INDUSTRY", "fintech"),

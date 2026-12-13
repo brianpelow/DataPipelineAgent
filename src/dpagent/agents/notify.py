@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from dpagent.models.pipeline import SchemaDrift, QualityMetrics, HealAction
 from dpagent.core.config import AgentConfig
-
+from dpagent.models.pipeline import HealAction, QualityMetrics, SchemaDrift
 
 STAKEHOLDER_MAP = {
     "fintech": {
