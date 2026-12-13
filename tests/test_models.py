@@ -41,4 +41,5 @@ def test_quality_metrics_defaults() -> None:
 
 def test_heal_action_defaults() -> None:
     action = HealAction(action_type="rollback", description="test", pipeline="test")
-    assert action.success is False
+    assert action.requires_approval is True
+    assert action.executed is False

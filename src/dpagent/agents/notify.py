@@ -62,11 +62,13 @@ def build_notifications(
                 f"score: {quality.quality_score}/100 -> @{team}"
             )
 
-    failed_heals = [a for a in heal_actions if not a.success]
-    if failed_heals:
+    needs_approval = [a for a in heal_actions if a.requires_approval]
+    if needs_approval:
+        kinds = ", ".join(sorted({a.action_type for a in needs_approval}))
         notifications.append(
-            f"[ACTION REQUIRED] {len(failed_heals)} heal action(s) require manual intervention "
-            f"on {pipeline} -> @data-engineering @platform-oncall"
+            f"[APPROVAL REQUIRED] {len(needs_approval)} proposed action(s) on {pipeline} "
+            f"need a named approver before anything runs ({kinds}) "
+            f"-> @data-engineering @platform-oncall"
         )
 
     return notifications
