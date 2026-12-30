@@ -40,3 +40,14 @@ def test_detects_type_change() -> None:
     drift = detect_schema_drift(curr, prev)
     assert len(drift.type_changes) == 1
     assert "amount" in drift.type_changes[0]
+
+
+def test_drift_lists_are_ordered() -> None:
+    from dpagent.models.pipeline import ColumnSchema, PipelineSchema
+
+    def schema(names: str) -> PipelineSchema:
+        return PipelineSchema(
+            pipeline="p", source="s", columns=[ColumnSchema(name=n, dtype="int") for n in names]
+        )
+
+    assert detect_schema_drift(schema("dcba"), schema("")).added_columns == ["a", "b", "c", "d"]

@@ -9,8 +9,8 @@ from dpagent.models.pipeline import ColumnSchema, PipelineSchema, SchemaDrift
 
 def detect_schema_drift(current: PipelineSchema, previous: PipelineSchema) -> SchemaDrift:
     """Compare two schema versions and identify drift."""
-    added = list(current.column_names - previous.column_names)
-    removed = list(previous.column_names - current.column_names)
+    added = sorted(current.column_names - previous.column_names)
+    removed = sorted(previous.column_names - current.column_names)
 
     type_changes = []
     nullable_changes = []
@@ -18,7 +18,7 @@ def detect_schema_drift(current: PipelineSchema, previous: PipelineSchema) -> Sc
     prev_cols = {c.name: c for c in previous.columns}
     curr_cols = {c.name: c for c in current.columns}
 
-    for name in current.column_names & previous.column_names:
+    for name in sorted(current.column_names & previous.column_names):
         prev = prev_cols[name]
         curr = curr_cols[name]
         if prev.dtype != curr.dtype:

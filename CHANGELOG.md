@@ -2,6 +2,23 @@
 
 ## [Unreleased]
 
+## 2026-12-30
+
+### Fixed
+- Drift results came back in a different order on each run.
+- The README documented a `heal` command that does not exist.
+
+### Changed
+- Removed model and API key settings that nothing read.
+
+### Added
+- First architecture decision record: the agent proposes a fix and does not apply it.
+- Security policy.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [0.2.0] - 2026-12-13
 
 ### Changed
