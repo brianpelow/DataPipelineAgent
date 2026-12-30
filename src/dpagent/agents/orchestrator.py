@@ -64,10 +64,10 @@ def run_pipeline_monitor(
 
     if config.industry == "fintech":
         status.compliance_notes = (
-            "Pipeline events logged per FFIEC data governance requirements. "
-            "Schema changes require change management ticket within 1 hour."
+            "Record schema changes in change management. Data lineage and quality evidence "
+            "supports BCBS 239 and SOX ITGC reviews where they apply."
         )
     else:
-        status.compliance_notes = "Pipeline events logged per ISO 9001 data quality requirements."
+        status.compliance_notes = "Record schema changes in change management."
 
     return status

@@ -1,6 +1,6 @@
 # DataPipelineAgent
 
-> Agentic ETL orchestrator — monitors data sources, detects schema drift, and auto-heals pipelines.
+> Agentic ETL orchestrator — monitors data sources, detects schema drift, and proposes the fix.
 
 ![CI](https://github.com/brianpelow/DataPipelineAgent/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
@@ -9,7 +9,7 @@
 ## Overview
 
 DataPipelineAgent is an agentic ETL orchestration system that continuously
-monitors data pipelines, detects schema drift and quality degradation, and
+checks data pipelines, detects schema drift and quality degradation, and
 proposes remediation within a stated authority boundary. It notifies
 stakeholders and maintains an audit trail of all pipeline events.
 
@@ -43,17 +43,16 @@ This is least agency: an agent that could roll back a schema on its own judgment
 
 ```bash
 pip install git+https://github.com/brianpelow/DataPipelineAgent
-export ANTHROPIC_API_KEY=your_key
 dp-agent monitor --pipeline payments-etl --source payments-db
 dp-agent check-schema --pipeline payments-etl
-dp-agent heal --pipeline payments-etl --issue schema-drift
 ```
+
+The CLI runs on built-in sample schemas so you can see the behavior without a database. To use it on real pipelines, call `run_pipeline_monitor` with your own schemas and row counts. No model is used anywhere in this repository.
 
 ## Configuration
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| ANTHROPIC_API_KEY | Claude API key | No |
 | DP_INDUSTRY | Industry context | No |
 
 ## License
